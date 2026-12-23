@@ -2,6 +2,8 @@
 
 Independent research in visual planning and adaptive control on CPU.
 
+[Research papers](https://sensa-jepa.github.io/publications/) · [JEPA guide](https://sensa-jepa.github.io/jepa/) · [Explore action budgets](https://sensa-jepa.github.io/benchmarks/)
+
 [Studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify) · [Sources](#benchmark-sources)
 
 SenSa uses observations from a simulator to choose actions and revise its plan. The two studies below ask what happens when the goal is visible but the path to it is uncertain.
