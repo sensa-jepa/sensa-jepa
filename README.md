@@ -2,6 +2,8 @@
 
 Independent research in visual planning and adaptive control on CPU.
 
+[Studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify)
+
 SenSa uses observations from a simulator to choose actions and revise its plan. The two studies below ask what happens when the goal is visible but the path to it is uncertain.
 
 ## Experiments
@@ -12,6 +14,42 @@ SenSa uses observations from a simulator to choose actions and revise its plan. 
 | [PreplayWM invisible wall](https://github.com/sensa-jepa/sensa-invisible-wall) | **50/50** cube transfers with zero wall contacts | [Run the evaluator](https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/CLIENT.md) · [Technical report](https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/SenSa-Invisible-Wall.pdf) |
 
 The H-JEPA study covers Visual AntMaze, Push-T, FourRoom Distractors and OGBench Cube. The [wider PreplayWM study](https://github.com/sensa-jepa/sensa-invisible-wall/tree/main/panels) reports 600/600 goals across twelve panels, including the 50 wall transfers. Both studies use public tasks that informed development.
+
+## Goal attainment by action budget
+
+In the [visual planning study](https://github.com/sensa-jepa/sensa-visual-planning), **573 of 600 episodes** reached the goal by the halfway point. The simulator continued to the full budget. The counts below come from the first recorded success in each trajectory.
+
+| Deadline | 25% | 50% | 75% | 100% |
+|---|---:|---:|---:|---:|
+| Episodes reaching the goal | 75 | 573 | 585 | 600 |
+| Cumulative success | 12.5% | 95.5% | 97.5% | 100% |
+
+**[Analysis script](https://github.com/sensa-jepa/sensa-jepa/blob/main/budget.py)** · Use Python 3.10 or later to generate a Markdown table at any whole percentage of the action budget. The command below downloads the [pinned episode records](https://github.com/sensa-jepa/sensa-visual-planning/blob/3bde0f883d78c97855048bf24b1d076b557d2a79/episodes.csv) and checks their SHA-256 digest.
+
+```bash
+git clone https://github.com/sensa-jepa/sensa-jepa.git
+cd sensa-jepa
+python budget.py --published --at 25 50 75 100
+```
+
+<details>
+<summary>Use local H-JEPA metrics or a SenSa trial export</summary>
+
+For [H-JEPA evaluator output](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/h_jepa/planning_eval.py#L443-L459), supply the action limit from the run. This example uses 90 actions for Push-T. YAML input requires PyYAML. JSON with the same `episode_successes` and `steps_to_success` arrays works with the Python standard library.
+
+```bash
+python budget.py --file metrics.yaml --budget 90 --at 50 100
+```
+
+For a [SenSa experiment](https://github.com/sensa-jepa/sensa-visual-planning/blob/main/CLIENT.md), the CSV includes the action limit.
+
+```bash
+python budget.py --file trial-001/episodes.csv --at 50 100
+```
+
+Local files stay on your machine. Each episode counts once, including misses. A goal counts at a deadline if its one-based first success step is at most the budget fraction rounded down. Use matching tasks, seeds, action limits and success rules when comparing runs.
+
+</details>
 
 ## A detour around an invisible wall
 
