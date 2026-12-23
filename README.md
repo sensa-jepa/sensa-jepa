@@ -2,7 +2,7 @@
 
 Independent research in visual planning and adaptive control on CPU.
 
-[Studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify)
+[Studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify) · [Sources](#benchmark-sources)
 
 SenSa uses observations from a simulator to choose actions and revise its plan. The two studies below ask what happens when the goal is visible but the path to it is uncertain.
 
@@ -13,7 +13,7 @@ SenSa uses observations from a simulator to choose actions and revise its plan. 
 | [Visual planning on the H-JEPA benchmarks](https://github.com/sensa-jepa/sensa-visual-planning) | **600/600** episodes across 200 tasks and three planning seeds | [Run the evaluator](https://github.com/sensa-jepa/sensa-visual-planning/blob/main/CLIENT.md) · [Technical report](https://github.com/sensa-jepa/sensa-visual-planning/blob/main/Sensa-Report.pdf) |
 | [PreplayWM invisible wall](https://github.com/sensa-jepa/sensa-invisible-wall) | **50/50** cube transfers with zero wall contacts | [Run the evaluator](https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/CLIENT.md) · [Technical report](https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/SenSa-Invisible-Wall.pdf) |
 
-The H-JEPA study covers Visual AntMaze, Push-T, FourRoom Distractors and OGBench Cube. The [wider PreplayWM study](https://github.com/sensa-jepa/sensa-invisible-wall/tree/main/panels) reports 600/600 goals across twelve panels, including the 50 wall transfers. Both studies use public tasks that informed development.
+The [wider PreplayWM study](https://github.com/sensa-jepa/sensa-invisible-wall/tree/main/panels) reports 600/600 goals across twelve panels, including the 50 wall transfers. Both studies use public tasks that informed development.
 
 ## Goal attainment by action budget
 
@@ -60,5 +60,10 @@ The evaluator adds the overhead view for the reader. The controller sees the two
 ## Run or verify
 
 You can edit the simulator locally, request actions from SenSa and record your own videos and measurements. The controller and weights run privately. For an independent check of recorded actions, see the GitHub-hosted simulator results for [Push-T](https://github.com/sensa-jepa/sensa-visual-planning/actions/runs/51397506823) and the [invisible wall](https://github.com/sensa-jepa/sensa-invisible-wall/actions/runs/51379253089).
+
+## Benchmark sources
+
+- **[H-JEPA, Figure 6](https://arxiv.org/abs/2610.06805)** · Wancong Zhang, Basile Terver, Michael Rabbat, Yann LeCun and Randall Balestriero (2026). SenSa uses the authors’ [fixed tasks](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/docs/RESULTS.md) for Visual AntMaze, Push-T, FourRoom Distractors and OGBench Cube.
+- **[PreplayWM, Table 6](https://arxiv.org/pdf/2612.21260#page=15)** · Zihan Jin, Shawn Li, Yuehan Qin, Defu Cao and Yue Zhao, University of Southern California (USC), 2026. The invisible-wall study uses the authors’ [PreplayWM-OOD tasks](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD/tree/cd14112f9adcca4af9fe2e5caf6893c565f4214d/suites).
 
 Gary Djigo · Independent researcher · France
