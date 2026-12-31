@@ -12,13 +12,13 @@ Independent research in visual planning, camera localization, video generation a
 
 How well can SenSa locate a camera from one reference image and a short sequence of query frames? SenSa placed **second of four entries** in Multi Frame at both error thresholds. The study also examines why coverage and accuracy measure different things.
 
-[Technical report](https://github.com/sensa-jepa/sensa-map-free/blob/main/SenSa-Map-Free.pdf) · [Data and verification](https://github.com/sensa-jepa/sensa-map-free#verification) · [Niantic Spatial leaderboard](https://www.nianticspatial.com/research/map-free/leaderboard)
+[Technical report](https://github.com/sensa-jepa/sensa-map-free/blob/main/SenSa-Map-Free.pdf) · [Niantic Spatial leaderboard](https://www.nianticspatial.com/research/map-free/leaderboard)
 
 ### [Video consistency on ORBIA v1.1](https://github.com/sensa-jepa/sensa-orbia)
 
 What happens when the camera returns to a part of the scene it has already explored? Across 720 videos, SenSa scored **88.85 for generated-content persistence**, second of 35 entries on that dimension. Its overall score was **63.81**, twelfth of 35.
 
-[Technical report](https://github.com/sensa-jepa/sensa-orbia/blob/main/SenSa-ORBIA.pdf) · [Data and verification](https://github.com/sensa-jepa/sensa-orbia#verification) · [ORBIA leaderboard](https://orbia-bench.github.io/#leaderboard)
+[Technical report](https://github.com/sensa-jepa/sensa-orbia/blob/main/SenSa-ORBIA.pdf) · [ORBIA leaderboard](https://orbia-bench.github.io/#leaderboard)
 
 Ranks reflect the public leaderboards on 31 December 2026.
 
