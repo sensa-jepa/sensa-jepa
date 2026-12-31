@@ -4,16 +4,23 @@ Independent research in visual planning, camera localization, video generation a
 
 [Research papers](https://sensa-jepa.github.io/publications/) · [JEPA guide](https://sensa-jepa.github.io/jepa/) · [Explore action budgets](https://sensa-jepa.github.io/benchmarks/)
 
-[Leaderboard results](#official-leaderboard-results) · [Studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify) · [Sources](#benchmark-sources)
+[Camera and video studies](#camera-and-video-studies) · [Planning studies](#experiments) · [Analyze a run](#goal-attainment-by-action-budget) · [Watch a transfer](#a-detour-around-an-invisible-wall) · [Run or verify](#run-or-verify) · [Sources](#benchmark-sources)
 
-## Official leaderboard results
+## Camera and video studies
 
-| Benchmark | SenSa result | Rank on 31 December 2026 |
-|---|---|---|
-| [Niantic Spatial Map-Free](https://www.nianticspatial.com/research/map-free/leaderboard) · Multi Frame | **0.791** AUC at 45 px · **0.837** at 90 px | **2nd of 4** by 45 px AUC |
-| [ORBIA v1.1](https://orbia-bench.github.io/#leaderboard) · Camera | **63.81** overall · **88.85** for content persistence | **12th of 35** overall |
+### [Camera localization on Niantic Spatial Map-Free](https://github.com/sensa-jepa/sensa-map-free)
 
-[Full results and evaluation protocols](https://github.com/sensa-jepa/sensa-jepa/blob/main/RESULTS.md)
+How well can SenSa locate a camera from one reference image and a short sequence of query frames? SenSa placed **second of four entries** in Multi Frame at both error thresholds. The study also examines why coverage and accuracy measure different things.
+
+[Technical report](https://github.com/sensa-jepa/sensa-map-free/blob/main/SenSa-Map-Free.pdf) · [Data and verification](https://github.com/sensa-jepa/sensa-map-free#verification) · [Niantic Spatial leaderboard](https://www.nianticspatial.com/research/map-free/leaderboard)
+
+### [Video consistency on ORBIA v1.1](https://github.com/sensa-jepa/sensa-orbia)
+
+What happens when the camera returns to a part of the scene it has already explored? Across 720 videos, SenSa scored **88.85 for generated-content persistence**, second of 35 entries on that dimension. Its overall score was **63.81**, twelfth of 35.
+
+[Technical report](https://github.com/sensa-jepa/sensa-orbia/blob/main/SenSa-ORBIA.pdf) · [Data and verification](https://github.com/sensa-jepa/sensa-orbia#verification) · [ORBIA leaderboard](https://orbia-bench.github.io/#leaderboard)
+
+Ranks reflect the public leaderboards on 31 December 2026.
 
 ## Experiments
 
